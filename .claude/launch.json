@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vite-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "/Users/gwynkrueger/Desktop/bpo-budget-tool"],
+      "port": 5173
+    }
+  ]
+}
