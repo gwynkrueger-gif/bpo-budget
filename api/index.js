@@ -403,6 +403,6 @@ module.exports = async function handler(req, res) {
     return res.status(404).json({ error: 'Not found', path });
   } catch (error) {
     console.error('API Error:', error);
-    return res.status(500).json({ error: error.message });
+    return res.status(500).json({ error: error.message, stack: process.env.NODE_ENV !== 'production' ? error.stack : undefined });
   }
 };

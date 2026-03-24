@@ -4,10 +4,11 @@ let _client = null;
 
 function getDb() {
   if (_client) return _client;
-  _client = createClient({
-    url: process.env.TURSO_DATABASE_URL,
-    authToken: process.env.TURSO_AUTH_TOKEN,
-  });
+  const dbUrl = process.env.TURSO_DATABASE_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN;
+  if (!dbUrl) throw new Error('TURSO_DATABASE_URL not set');
+  if (!authToken) throw new Error('TURSO_AUTH_TOKEN not set');
+  _client = createClient({ url: dbUrl, authToken });
   return _client;
 }
 
