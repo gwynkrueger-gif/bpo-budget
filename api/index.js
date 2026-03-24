@@ -7,8 +7,15 @@ module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  const path = url.pathname.replace(/^\/api/, '');
+  // Parse URL - req.url may be just the path portion
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
+  } catch {
+    parsedUrl = new URL(`https://localhost${req.url}`);
+  }
+  const path = parsedUrl.pathname.replace(/^\/api/, '');
+  const url = parsedUrl;
   const method = req.method;
 
   try {
